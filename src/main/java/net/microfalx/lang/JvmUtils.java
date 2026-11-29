@@ -44,6 +44,7 @@ public class JvmUtils {
     private static volatile File homeDirectory;
     private static volatile File binDirectory;
     private static volatile File varDirectory;
+    private static volatile File backupDirectory;
     private static volatile File tmpDirectory;
     private static volatile File logsDirectory;
     private static Boolean logsDirectoryExist;
@@ -221,7 +222,7 @@ public class JvmUtils {
      * @param directory the new variable directory
      */
     public static void setVariableDirectory(File directory) {
-        JvmUtils.varDirectory = requireNonNull(directory);
+        JvmUtils.varDirectory = validateDirectoryExists(requireNonNull(directory));
     }
 
     /**
@@ -231,6 +232,26 @@ public class JvmUtils {
      */
     public static File getWorkingDirectory() {
         return getWorkingDirectory(true);
+    }
+
+    /**
+     * Returns the directory inside the {@link #getVariableDirectory()} used to store archived files.
+     *
+     * @return a non-null instance
+     */
+    public static File getBackupDirectory() {
+        if (backupDirectory != null) return backupDirectory;
+        JvmUtils.backupDirectory = getVariableDirectory("backup");
+        return JvmUtils.backupDirectory;
+    }
+
+    /**
+     * Changes the backup directory for current JVM.
+     *
+     * @param directory the new backup directory
+     */
+    public static void setBackupDirectory(File directory) {
+        JvmUtils.backupDirectory = validateDirectoryExists(requireNonNull(directory));
     }
 
     /**
