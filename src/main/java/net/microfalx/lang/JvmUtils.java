@@ -324,7 +324,12 @@ public class JvmUtils {
         File directory = new File(getHomeDirectory(), "logs");
         logsDirectoryExist = directory.exists();
         if (!logsDirectoryExist) {
-            directory = validateDirectoryExists(new File(getCacheDirectory(), "logs"));
+            try {
+                directory = validateDirectoryExists(new File(getCacheDirectory(), "logs"));
+                logsDirectoryExist = directory.exists();
+            } catch (Exception e) {
+                // hide if it cannot be created
+            }
         }
         logsDirectory = directory;
         return directory;
