@@ -355,7 +355,8 @@ public class StringUtils {
      * The return identifier contains only characters, digits and "_" (and "-" if allowed). If "-" is not allow and
      * is in the value, replace it with "_".
      *
-     * @param value the path
+     * @param value     the value
+     * @param allowDash whether to allow "-" in the identifier
      * @return the identifier
      */
     public static String toIdentifier(String value, boolean allowDash) {
@@ -376,6 +377,16 @@ public class StringUtils {
         if (identifier.startsWith("_")) identifier = identifier.substring(1);
         if (identifier.endsWith("_")) identifier = identifier.substring(0, identifier.length() - 1);
         return identifier.toLowerCase();
+    }
+
+    /**
+     * Converts a String to an Kebab identifier.
+     *
+     * @param value the value
+     * @return the identifier
+     */
+    public static String toKebabIdentifier(String value) {
+        return toIdentifier(value, true).replace('_', '-');
     }
 
     /**
