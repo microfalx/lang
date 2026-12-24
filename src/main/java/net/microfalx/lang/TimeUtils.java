@@ -369,6 +369,8 @@ public class TimeUtils {
             millis = ((Number) time).longValue();
         } else if (time instanceof Temporal) {
             millis = toMillis((Temporal) time);
+        } else if (time instanceof Duration) {
+            millis = ((Duration) time).toMillis();
         } else if (time instanceof String) {
             millis = Long.parseLong((String) time);
         } else {
